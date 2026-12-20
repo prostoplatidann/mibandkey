@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ключ браслета</string>
+    <string name="subtitle">Ключ сопряжения и Device ID из Mi Fitness</string>
+    <string name="shizuku_title">Shizuku</string>
+    <string name="status_checking">Проверяем Shizuku…</string>
+    <string name="how_to_title">Как подключить Shizuku</string>
+    <string name="how_to_steps">1. Установи Shizuku и открой его.\n2. Запусти Shizuku: на Android 11+ через «Беспроводную отладку» в настройках разработчика или на компьютере командой adb shell sh /storage/emulated/0/Android/data/moe.shizuku.privileged.api/start.sh\n3. Вернись сюда и разреши доступ для «Ключ браслета».\n4. Когда появится кнопка получения, нажми её — ключ и Device ID читаются из журналов Mi Fitness.</string>
+    <string name="install_shizuku">Установить Shizuku</string>
+    <string name="open_shizuku">Открыть Shizuku</string>
+    <string name="allow_access">Разрешить доступ</string>
+    <string name="get_key">Получить ключ и Device ID</string>
+    <string name="privacy_note">Ключ показывается только на экране и не сохраняется в приложении. Чтение идёт через Shizuku с правами ADB.</string>
+    <string name="check_updates">Проверить обновления</string>
+    <string name="shizuku_missing">Shizuku не установлен</string>
+    <string name="shizuku_stopped">Shizuku установлен, но не запущен</string>
+    <string name="shizuku_denied">Нужно разрешение Shizuku</string>
+    <string name="shizuku_connected">Shizuku подключён</string>
+</resources>
