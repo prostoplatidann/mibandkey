@@ -17,6 +17,9 @@ import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import rikka.shizuku.Shizuku
 
 class MainActivity : Activity() {
@@ -53,7 +56,9 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
         setContentView(R.layout.activity_main)
+        applySystemBarInsets()
         bindViews()
 
         runCatching { Shizuku.addRequestPermissionResultListener(permissionListener) }
@@ -80,6 +85,19 @@ class MainActivity : Activity() {
         runCatching { Shizuku.removeBinderDeadListener(binderDead) }
         MiFitnessAccess.disconnect()
         super.onDestroy()
+    }
+
+    /** Keeps the content below the status bar, notch and navigation bar. */
+    private fun applySystemBarInsets() {
+        val root = findViewById<View>(R.id.root)
+        ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            view.setPadding(bars.left, bars.top + dp(4), bars.right, bars.bottom)
+            insets
+        }
+        ViewCompat.requestApplyInsets(root)
     }
 
     private fun bindViews() {
